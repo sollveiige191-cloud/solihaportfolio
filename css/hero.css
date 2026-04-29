@@ -1,0 +1,265 @@
+/* ============================================
+   hero.css — Hero Section & Ticker Band
+============================================ */
+
+/* ── Hero Section ── */
+.hero {
+  /* min-height: 100vh; */
+  padding:    130px 5% 80px;
+  display:    flex;
+  align-items: center;
+  position:   relative;
+  overflow:   hidden;
+}
+
+/* Large background text */
+.hero-bg-text {
+  position:       absolute;
+  top: 50%; left: 50%;
+  transform:      translate(-50%, -50%);
+  font-family:    var(--font-heading);
+  font-size:      clamp(100px, 13vw, 900px);
+  font-weight:    800;
+  color:          rgba(255, 255, 255, 0.03);
+  white-space:    nowrap;
+  pointer-events: none;
+  letter-spacing: -5px;
+}
+
+/* Two column layout */
+.hero-grid {
+  display:     grid;
+  grid-template-columns: 1fr 1fr;
+  gap:         60px;
+  align-items: center;
+  width:       100%;
+  position:    relative;
+  z-index:     2;
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+  text-align: center;
+}
+
+/* ── Left: Content ── */
+.hero-badge {
+  display:     inline-flex;
+  align-items: center;
+  gap:         8px;
+  background:  rgba(255, 62, 210, 0.1);
+  border:      1px solid rgba(255, 62, 232, 0.3);
+  border-radius: var(--btn-radius);
+  padding:     6px 16px;
+  font-size:   13px;
+  color:       var(--green);
+  margin-bottom: 24px;
+}
+.hero-badge::before {
+  content:    '';
+  width:      8px;
+  height:     8px;
+  background: var(--green);
+  border-radius: 50%;
+  animation:  pulse 1.5s infinite;
+}
+
+.hero h1 {
+  font-family:    var(--font-heading);
+  font-size:      clamp(36px, 5vw, 68px);
+  font-weight:    800;
+  line-height:    1.05;
+  letter-spacing: -2px;
+  margin-bottom:  20px;
+}
+.hero h1 .highlight { color: var(--green); }
+.highlight{
+  color: #ff3edc;
+}
+
+.hero p {
+  color:         var(--muted);
+  font-size:     16px;
+  line-height:   1.7;
+  max-width:     480px;
+  margin-bottom: 36px;
+ text-align: center;
+ display: flex;
+ justify-content: center;
+ margin-left: 300px;
+}
+
+.hero-btns {
+  display:     flex;
+  gap:         16px;
+  align-items: center;
+  flex-wrap:   wrap;
+  justify-content: center;
+  color: black;
+
+}
+
+/* Stats row */
+.hero-stats {
+  display:      flex;
+  gap:          32px;
+  margin-top:   48px;
+  padding-top:  32px;
+  border-top:   1px solid var(--border);
+}
+.stat-num {
+  font-family:    var(--font-heading);
+  font-size:      36px;
+  font-weight:    800;
+  color:          var(--green);
+  letter-spacing: -1px;
+}
+.stat-label {
+  color:     var(--muted);
+  font-size: 13px;
+  margin-top: 2px;
+}
+.btn__outline{
+  color: var(--green);
+  color: black;
+}
+
+
+/* ── Ticker Band ── */
+.ticker {
+  padding:   18px 0;
+  background: var(--green);
+  overflow:  hidden;
+  white-space: nowrap;
+}
+.ticker-track {
+  display:   inline-flex;
+  animation: ticker 20s linear infinite;
+  color: black;
+}
+.ticker-item {
+  color:          black;
+  font-weight:    700;
+  font-size:      14px;
+  padding:        0 40px;
+  display:        flex;
+  align-items:    center;
+  gap:            16px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.ticker-item::after { content: '★'; font-size: 12px; opacity: 0.6; }
+
+
+.ticker-item{
+  color: black;
+}
+
+
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+/* ── Tablet (≤1024px) ── */
+@media (max-width: 1024px) {
+  .hero {
+    padding: 110px 5% 60px;
+  }
+
+  .hero-bg-text {
+    font-size: clamp(80px, 20vw, 500px);
+  }
+
+  .hero h1 {
+    font-size: clamp(32px, 6vw, 54px);
+  }
+
+  .hero p {
+    margin-left: 0;
+    max-width: 100%;
+  }
+
+  .hero-stats {
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}
+
+/* ── Mobile (≤768px) ── */
+@media (max-width: 768px) {
+  .hero {
+    padding: 90px 5% 50px;
+    text-align: center;
+  }
+
+  .hero-grid {
+    display: flex;          /* убрали grid */
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+    gap: 30px;
+  }
+
+  .hero-bg-text {
+    font-size: clamp(60px, 25vw, 300px);
+    letter-spacing: -2px;
+  }
+
+  .hero h1 {
+    font-size: 34px;
+  }
+
+  .hero p {
+    font-size: 15px;
+    margin-left: 0;
+  }
+
+  .hero-btns {
+    justify-content: center;
+  }
+
+  .hero-stats {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .stat-num {
+    font-size: 30px;
+  }
+}
+
+/* ── Small phones (≤480px) ── */
+@media (max-width: 480px) {
+  .hero {
+    padding: 80px 5% 40px;
+  }
+
+  .hero-bg-text {
+    font-size: 120px;
+  }
+
+  .hero h1 {
+    font-size: 28px;
+    line-height: 1.2;
+  }
+
+  .hero p {
+    font-size: 14px;
+  }
+
+  .hero-btns {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .hero-btns button {
+    width: 100%;
+  }
+
+  .ticker-item {
+    font-size: 12px;
+    padding: 0 20px;
+  }
+}

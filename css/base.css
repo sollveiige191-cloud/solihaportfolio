@@ -1,0 +1,167 @@
+/* ============================================
+   base.css — Reset, Body, Global Utilities
+============================================ */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background:   var(--bg);
+  color:        var(--text);
+  font-family:  var(--font-body);
+  overflow-x:   hidden;
+  cursor:       none;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar          { width: 4px; }
+::-webkit-scrollbar-track    { background: var(--bg); }
+::-webkit-scrollbar-thumb    { background: var(--green); border-radius: 2px; }
+
+/* ── Utility Colors ── */
+.green { color: var(--green); }
+
+/* ── Shared Buttons ── */
+.btn-primary {
+  background:  var(--green);
+  color:       #000;
+  padding:     14px 32px;
+  border-radius: var(--btn-radius);
+  font-weight: 700;
+  font-size:   15px;
+  text-decoration: none;
+  display:     inline-flex;
+  align-items: center;
+  gap:         8px;
+  transition:  transform var(--transition), box-shadow var(--transition);
+}
+.btn-primary:hover {
+  transform:   translateY(-3px);
+  box-shadow:  0 12px 40px var(--green-glow);
+}
+
+.btn-outline {
+  border:       1.5px solid var(--border);
+  color:        var(--text);
+  padding:      14px 32px;
+  border-radius: var(--btn-radius);
+  font-weight:  600;
+  font-size:    15px;
+  text-decoration: none;
+  transition:   border-color var(--transition), color var(--transition);
+  display:      inline-flex;
+  align-items:  center;
+  gap:          8px;
+}
+.btn-outline:hover {
+  border-color: var(--green);
+  color:        var(--green);
+}
+
+/* ── Section Layout ── */
+section {
+  padding: var(--section-pad);
+}
+
+.section-tag {
+  display:        inline-flex;
+  align-items:    center;
+  gap:            8px;
+  color:          var(--green);
+  font-size:      13px;
+  font-weight:    600;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom:  16px;
+}
+.section-tag::before {
+  content:    '';
+  width:      24px;
+  height:     2px;
+  background: var(--green);
+}
+
+h2.section-title {
+  font-family:    var(--font-heading);
+  font-size:      clamp(32px, 4vw, 52px);
+  font-weight:    800;
+  letter-spacing: -1.5px;
+  line-height:    1.1;
+}
+
+.section-header {
+  display:        flex;
+  justify-content: space-between;
+  align-items:    flex-end;
+  margin-bottom:  60px;
+  flex-wrap:      wrap;
+  gap:            20px;
+}
+
+.section-desc {
+  color:      var(--muted);
+  font-size:  16px;
+  line-height: 1.7;
+  max-width:  420px;
+}
+
+/* ── Custom Cursor ── */
+.cursor {
+  width:           12px;
+  height:          12px;
+  background:      var(--green);
+  border-radius:   50%;
+  position:        fixed;
+  top: 0; left: 0;
+  pointer-events:  none;
+  z-index:         9999;
+  mix-blend-mode:  difference;
+}
+
+.cursor-follower {
+  width:           36px;
+  height:          36px;
+  border:          1.5px solid var(--green);
+  border-radius:   50%;
+  position:        fixed;
+  top: 0; left: 0;
+  pointer-events:  none;
+  z-index:         9998;
+  transition:      opacity 0.3s;
+  opacity:         0.5;
+}
+
+/* ── Scroll to Top ── */
+.scroll-top {
+  position:       fixed;
+  bottom:         32px;
+  right:          32px;
+  width:          48px;
+  height:         48px;
+  background:     var(--green);
+  border-radius:  50%;
+  display:        flex;
+  align-items:    center;
+  justify-content: center;
+  color:          #000;
+  font-size:      20px;
+  cursor:         none;
+  opacity:        0;
+  pointer-events: none;
+  transition:     opacity 0.3s, transform 0.3s;
+  z-index:        500;
+}
+.scroll-top.show {
+  opacity:        1;
+  pointer-events: all;
+}
+.scroll-top:hover {
+  transform: translateY(-4px);
+}
